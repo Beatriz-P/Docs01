@@ -98,3 +98,19 @@ span.breadcrumbs__item--active .breadcrumbs__link {
   font-size: 18px;
 
 }
+.Github-Code {
+  border: 1px solid #c8c8c8;
+  border-radius: 5px;
+  padding: 10px;
+  background-color: #ffffff;
+  width: 100%;
+}
+
+.codeBlockLines_e6Vv {
+  background-color: #fffefe;
+  font-size: 14px;
+}
+
+.details_lb9f {
+  background-color:  #fff;
+}
