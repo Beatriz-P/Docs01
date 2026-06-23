@@ -103,13 +103,15 @@ span.breadcrumbs__item--active .breadcrumbs__link {
   border-radius: 5px;
   padding: 10px;
   background-color: #ffffff;
-  width: 100%;
+  box-shadow: 0px 3px 5px  rgba(2, 25, 226, 0.1);
 }
 
 .codeBlockLines_e6Vv {
-  background-color: #fffefe;
+  background-color: #fff;
   font-size: 14px;
+
 }
+
 
 .details_lb9f {
   background-color:  #fff;
