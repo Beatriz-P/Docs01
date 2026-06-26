@@ -7,7 +7,7 @@
 /* You can override the default Infima variables here. */
 
 :root {
-  --ifm-color-primary: #78b23e;
+  --ifm-color-primary: #414141;
   --ifm-color-primary-dark: #29784c;
   --ifm-color-primary-darker: #277148;
   --ifm-color-primary-darkest: #205d3b;
@@ -16,11 +16,19 @@
   --ifm-color-primary-lightest: #3cad6e;
   --ifm-code-font-size: 95%;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+
 }
+
+.markdown h1 {
+  color: #000000;
+  font-size: 32px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
 
 /* For readability concerns, you should choose a lighter palette in dark mode. */
 [data-theme='dark'] {
-  --ifm-color-primary: #25c2a0;
+  --ifm-color-primary: #82c242;
   --ifm-color-primary-dark: #21af90;
   --ifm-color-primary-darker: #1fa588;
   --ifm-color-primary-darkest: #1a8870;
@@ -30,11 +38,6 @@
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
 }
 
-.markdown h1 {
-  color: #2e86de;
-  font-size: 32px;
-  font-family: Arial, Helvetica, sans-serif;
-}
 /*
 .markdown details {
   background-color: #fffefe;
@@ -51,19 +54,19 @@ span.breadcrumbs__item--active .breadcrumbs__link {
 
 .button-Descargas {
   margin: 0px 10px 20px 10px;
-  background-color: #fffefe;
+  background-color: #fffffff5;
   border: 1px solid #d2d2d2;
-  box-shadow: 1px 1px 1px 1px  #bebebe;
+  box-shadow: 0px 2px 3px  #bebebe;
   font-family: Arial, Helvetica, sans-serif;
   font-size: 16px;
   border-radius: 5px;
-  color: #82c242;
+  color: #727272;
   align-items: center;
   width: 350px;
   height: 60px;
 }
 .button-Descargas:hover {
-  color: #4b42c2;
+  color: #242424;
   cursor:pointer;
   }
  
@@ -89,6 +92,20 @@ span.breadcrumbs__item--active .breadcrumbs__link {
   width: 300px;
   }
 
+ .tabs__item--active {
+  border-bottom-color: #82c242;
+  border-radius: 5px;
+  background-color: #f7f5f5d3;
+  width: auto;
+ } 
+
+ [data-theme='dark'] .tabs__item--active {
+  border-bottom-color: #82c242;
+  background-color: #edeeec00;
+  color: #82c242;
+  width: auto;
+ } 
+
 .tabs-practicas {
   width: 100%;
   height: 65px;
@@ -96,23 +113,59 @@ span.breadcrumbs__item--active .breadcrumbs__link {
   display: flex;
   background-color: #e9ebeb;
   font-size: 18px;
-
 }
+
 .Github-Code {
   border: 1px solid #c8c8c8;
   border-radius: 5px;
-  padding: 10px;
+  padding: 5px;
   background-color: #ffffff;
   box-shadow: 0px 3px 5px  rgba(2, 25, 226, 0.1);
+}
+
+[data-theme='dark'] .Github-Code {
+  border: 1px solid #ffffff13;
+  border-radius: 5px;
+  background-color: #ffffff13;
+  box-shadow: 0px 3px 5px  rgba(19, 19, 20, 0.1);
 }
 
 .codeBlockLines_e6Vv {
   background-color: #fff;
   font-size: 14px;
-
 }
 
+[data-theme='dark']  .codeBlockLines_e6Vv {
+  background-color:  #5f0e0e13;
+  font-size: 14px;
+}
 
-.details_lb9f {
-  background-color:  #fff;
+ .details_lb9f {
+  font-size: 14px;
+  background-color:  #ffffff;
+  border: 1px solid #82c242;
+  box-shadow: 0px 5px 5px  rgba(150, 150, 150, 0.2);
+}
+
+[data-theme='dark']  .details_lb9f {
+  background-color:  #ffffff13;
+  border: 1px solid #848a7f00;
+  color: #fff;
+  box-shadow: 0px 3px 5px  rgba(53, 54, 58, 0.1);
+}
+
+[data-theme='dark']  .details_lb9f:hover {
+  background-color:  #a8a8a813;
+  border: 1px solid #848a7f00;
+  color: #82c242;
+}
+
+.details_b_Ee {
+ color: #727272;
+ font-size: 15px;
+ --docusaurus-details-decoration-color:  #acacac83;
+}
+
+.details_b_Ee:hover {
+  color: #242424;
 }
