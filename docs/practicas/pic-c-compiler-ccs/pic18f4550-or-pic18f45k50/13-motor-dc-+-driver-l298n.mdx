@@ -1,0 +1,138 @@
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import ImageZoom from '@site/src/components/ImageZoom';
+import GitHubCode from '@site/src/components/GitHubCode';
+
+# 13 - Motor DC + Driver L298N
+
+> **PIC C Compiler CCS**
+[**PIC18F4550 / PIC18F45K50**](https://docs.microside.com/practicas/pic-c-compiler-ccs/pic18f4550-or-pic18f45k50)
+
+<div align="center">
+  ![motor dc  driver L298N](/practicas/motor-dc-driver-L298N-microside.webp)
+ </div>
+
+## **Introducción**
+
+<p align="justify">En esta práctica se implementa el control de un motor de corriente directa, usando el módulo PWM (modulador de ancho de pulso) para aumentar o disminuir la velocidad y un driver LM298N para realizar un cambio de giro.</p>
+
+## **Descripción**
+
+<p align="justify">En esta práctica se usa el módulo PWM (Pulse Width Modulation) del pin C2, para el aumento y disminución de la velocidad de giro de un motor DC. Con ayuda de un driver LM298N que se encuentra conectado a los pines C0 y C1 de la tarjeta **X-TRAINER** con el P**IC18F4550/PIC18F45K50,** se realiza una inversión de giro.</p>
+
+**Materiales:**
+
+1 x Tarjeta **X-TRAINER**. [**Manuales**] | [**Comprar**](https://www.microside.com/shop/category/entrenadores-pic-1)
+
+1 x Driver L298N.
+
+1 x Motor DC 5 a 12 volts.
+
+1 x Pila de 9 volts.
+
+1 x Conector para pila cuadrada de 9 volts.
+
+1 x Protoboard de 830 puntos.
+
+1 x Juego de cables Dupont.
+
+1 x Cable micro USB.
+
+**Software:**
+
+Windows 8.1 o posterior.
+
+PIC C Compiler v5.069 o posterior. [**Descarga**](http://www.ccsinfo.com/ccsfreedemo.php)
+
+X-TRAINER Suite v1.0 [**Descarga**](https://raw.githubusercontent.com/MICROSIDE-TECHNOLOGY/microside_download_archive/main/Tools/X-TRAINER%20Suite/X-TRAINER%20Suite%20Setup.zip)
+
+## **Procedimiento**
+
+**1.** En el apartado de “[**Diagrama Esquemático**](#diagrama-esquemático)” selecciona el modelo de tu tarjeta, realiza las conexiones que se muestran en la imagen y conéctala a la computadora.
+<div style={{ background: '#d2d2d225', borderRadius: '5px', padding: '5px 1px 0px 3px', align: "center"}}>
+> :warning: Las conexiones mostradas en los diagramas esquemáticos son las mismas ya sea que la tarjeta **X-TRAINER** posea el **PIC18F4550** o el **PIC18F45K50**.
+</div>
+
+**2.** Ejecuta **PIC C Compiler**, crea un nuevo proyecto con el código fuente que se encuentra en el apartado [**Código**](#codigo) y compila el programa.
+<div style={{ background: '#3ad75429', borderRadius: '5px', padding: '5px 1px 0px 3px', align: "center"}}>
+  > :white_check_mark: Si tienes dudas de cómo realizar los pasos anteriores puedes encontrar un manual de **PIC C Compiler** a través del siguiente [**link**](https://docs.microside.com/practicas/ides/pic-c-compiler-ccs).
+</div>
+
+**3.** Abre el **Software X-TRAINER Suite v1.0** en el apartado **PIC18F4550/45K50**, selecciona el archivo .hex generado al compilar el proyecto y programa la tarjeta.
+
+<div style={{ background: '#3ad75429', borderRadius: '5px', padding: '5px 1px 0px 3px', align: "center"}}>
+> :white_check_mark: Si tienes dudas de cómo realizar los pasos anteriores puedes encontrar un manual del **Software X-TRAINER Suite v1.0**. a través del siguiente [**link**](https://docs.microside.com/tarjetas-de-desarrollo/software-x-trainer-suite).
+</div>
+
+**4.** Al terminar de programar, la tarjeta **X-TRAINER** se reiniciará automáticamente y se ejecutará el programa de esta práctica.
+
+
+## **Diagrama de conexión**
+
+Selecciona el modelo de tu tarjeta **X-TRAINER.**
+
+ <details>
+  <summary>
+    X-TRAINER LITE M R3
+  </summary>
+  <ImageZoom 
+    src="/practicas/motor-dc-driver-L298N-pic18f4550-pic18f45k50-x-trainer-lite-m-r3-microside.webp" 
+    alt="X-TRAINER LITE M R3" 
+    thumbWidth={500} 
+  />
+</details>
+ <details>
+  <summary>
+    X-TRAINER LITE F R1
+  </summary>
+  <ImageZoom 
+    src="/practicas/motor-dc-driver-L298N-pic18f4550-pic18f45k50-x-trainer-lite-f-r1-microside.webp" 
+    alt="X-TRAINER LITE F R1" 
+    thumbWidth={500} 
+  />
+</details>
+<details>
+  <summary>
+   X-TRAINER DIP R3
+  </summary>
+    <ImageZoom 
+    src="/practicas/motor-dc-driver-L298N-pic18f4550-pic18f45k50-x-trainer-dip-r3-microside.webp" 
+    alt="X-TRAINER DIP R3" 
+    thumbWidth={500} 
+  />
+</details>
+<details>
+  <summary>
+   X-TRAINER PRO R4
+  </summary>
+   <ImageZoom 
+    src="/practicas/motor-dc-driver-L298N-pic18f4550-pic18f45k50-x-trainer-pro-r4-microside.webp" 
+    alt="X-TRAINER PRO R4" 
+    thumbWidth={500} 
+    />
+</details>
+
+ ## **Código**
+
+<Tabs className="unique-tabs">
+<TabItem value="PIC18F4550">
+
+<GitHubCode 
+url="https://gist.githubusercontent.com/microside-mx/8d7d5d61eea0c256f393aca6b7e9ca83/raw/1eb98d4c914dfa3a825b3d25bf58216c47d6eec0/13-MotorDC-CCS-4550.c"
+/>
+
+ </TabItem>
+ <TabItem value="PIC18F45K50">
+
+<GitHubCode 
+url="https://gist.githubusercontent.com/microside-mx/66982834d4c1355b57a45beb00e71f6e/raw/8173dbe8ff1988c9fb00dca2aa69fa809017f9d9/13-MotorDC-CCS.c"
+/>
+
+ </TabItem>
+ </Tabs>
+
+## **Descargas**
+<div style={{ textAlign: "center" }}>
+ <button class="button-Descargas" onClick={() => window.open("https://raw.githubusercontent.com/MICROSIDE-TECHNOLOGY/microside_download_archive/main/Tools/X-TRAINER%20Suite/X-TRAINER%20Suite%20Setup.zip", "_blank")}>**Software X-TRAINER Suite v1.0**</button>
+  <button  class="button-Descargas" onClick={() => window.open("https://github.com/MICROSIDE-TECHNOLOGY/13-Motor-DC-L298N-CCS-PIC18F4550-45K50/archive/refs/heads/main.zip", "_blank")}>**Proyecto**</button>
+</div>

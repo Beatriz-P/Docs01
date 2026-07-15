@@ -3,26 +3,37 @@ import TabItem from '@theme/TabItem';
 import ImageZoom from '@site/src/components/ImageZoom';
 import GitHubCode from '@site/src/components/GitHubCode';
 
-# 1 - Blink LED
+# 11 - LCD
 
 > **PIC C Compiler CCS**
 [**PIC18F4550 / PIC18F45K50**](https://docs.microside.com/practicas/pic-c-compiler-ccs/pic18f4550-or-pic18f45k50)
 
 <div align="center">
-  ![LED](/practicas/LED.webp)
+  ![lcd](/practicas/lcd-microside.webp)
  </div>
 
 ## **Introducción**
 
-<p align="justify">La siguiente práctica es una de las más básicas en programación de microcontroladores, consiste en controlar el encendido y apagado de un LED cada determinado tiempo.</p>
+<p align="justify">En esta práctica se visualiza un mensaje a través de un display LCD (display de cristal líquido), uno de los dispositivos más comunes para lograr la visualización de variables, instrucciones, alertas, mensajes, menús y cualquier texto que deseemos representar.</p>
 
 ## **Descripción**
 
-<p align="justify">En esta práctica se utiliza el LED que se encuentra conectado al pin A4 de la tarjeta **X-TRAINER** con el **PIC18F4550/PIC18F45K50**. El pin A4 es configurado como salida y señal digital, de esta forma enciende y apaga el LED cada determinado tiempo.</p>
+<p align="justify">En esta práctica se visualiza un mensaje a través de una pantalla LCD (Liquid Crystal Display) de 16×2, para la comunicación de datos se encuentra conectada al puerto B de la tarjeta **X-TRAINER**.</p>
 
 **Materiales:**
 
 1 x Tarjeta **X-TRAINER**. [**Manuales**] | [**Comprar**](https://www.microside.com/shop/category/entrenadores-pic-1)
+
+
+1 x Pantalla LCD 16×2.
+
+1 x Potenciómetro de 10k Ohms.
+
+1 x Resistencia de 220 Ohms.
+
+1 x Protoboard de 830 puntos.
+
+1 x Juego de cables Dupont.
 
 1 x Cable micro USB.
 
@@ -37,95 +48,82 @@ X-TRAINER Suite v1.0 [**Descarga**](https://raw.githubusercontent.com/MICROSIDE-
 ## **Procedimiento**
 
 **1.** En el apartado de “[**Diagrama Esquemático**](#diagrama-esquemático)” selecciona el modelo de tu tarjeta, realiza las conexiones que se muestran en la imagen y conéctala a la computadora.
-
+<div style={{ background: '#d2d2d225', borderRadius: '5px', padding: '5px 1px 0px 3px', align: "center"}}>
 > :warning: Las conexiones mostradas en los diagramas esquemáticos son las mismas ya sea que la tarjeta **X-TRAINER** posea el **PIC18F4550** o el **PIC18F45K50**.
-
+</div>
 
 **2.** Ejecuta **PIC C Compiler**, crea un nuevo proyecto con el código fuente que se encuentra en el apartado [**Código**](#codigo) y compila el programa.
-
-
-> :white_check_mark: Si tienes dudas de cómo realizar los pasos anteriores puedes encontrar un manual de **PIC C Compiler** a través del siguiente [**link**](https://docs.microside.com/practicas/ides/pic-c-compiler-ccs).
-
+<div style={{ background: '#3ad75429', borderRadius: '5px', padding: '5px 1px 0px 3px', align: "center"}}>
+  > :white_check_mark: Si tienes dudas de cómo realizar los pasos anteriores puedes encontrar un manual de **PIC C Compiler** a través del siguiente [**link**](https://docs.microside.com/practicas/ides/pic-c-compiler-ccs).
+</div>
 
 **3.** Abre el **Software X-TRAINER Suite v1.0** en el apartado **PIC18F4550/45K50**, selecciona el archivo .hex generado al compilar el proyecto y programa la tarjeta.
 
-
+<div style={{ background: '#3ad75429', borderRadius: '5px', padding: '5px 1px 0px 3px', align: "center"}}>
 > :white_check_mark: Si tienes dudas de cómo realizar los pasos anteriores puedes encontrar un manual del **Software X-TRAINER Suite v1.0**. a través del siguiente [**link**](https://docs.microside.com/tarjetas-de-desarrollo/software-x-trainer-suite).
-
+</div>
 
 **4.** Al terminar de programar, la tarjeta **X-TRAINER** se reiniciará automáticamente y se ejecutará el programa de esta práctica.
 
-## **Diagrama esquemático**
+
+## **Diagrama de conexión**
 
 Selecciona el modelo de tu tarjeta **X-TRAINER.**
 
  <details>
   <summary>
-    X-TRAINER LITE M
+    X-TRAINER LITE M R3
   </summary>
-<Tabs className="unique-tabs">
-  <TabItem value="R3 | Versión actual">
-    ![LITE M R2](/practicas/Blink-LED-PIC18F44550-PIC18F45K50-X-TRAINER-LITE-M-R3-MICROSIDE.webp)
-  </TabItem>
-  <TabItem value="R2">
-    ![LITE M R2](/practicas/Blink-LED-PIC18F44550-PIC18F45K50-X-TRAINER-LITE-M-R2-MICROSIDE.webp)
-   </TabItem>
-</Tabs>
+  <ImageZoom 
+    src="/practicas/lcd-pic18f4550-pic18f45k50-x-trainer-lite-m-r3-microside.webp" 
+    alt="X-TRAINER LITE M R3" 
+    thumbWidth={500} 
+  />
 </details>
  <details>
   <summary>
-    X-TRAINER LITE F
+    X-TRAINER LITE F R1
   </summary>
-<Tabs className="unique-tabs">
-  <TabItem value="R1">
-    ![LITE M R2](/practicas/Blink-LED-PIC18F44550-PIC18F45K50-X-TRAINER-LITE-F-MICROSIDE.webp)
-   </TabItem>
-</Tabs>
+  <ImageZoom 
+    src="/practicas/lcd-pic18f4550-pic18f45k50-x-trainer-lite-f-r1-microside.webp" 
+    alt="X-TRAINER LITE F R1" 
+    thumbWidth={500} 
+  />
 </details>
- <details>
+<details>
   <summary>
-   X-TRAINER DIP
+   X-TRAINER DIP R3
   </summary>
-<Tabs className="unique-tabs">
-  <TabItem value="R3 | Versión actual">
-    ![LITE M R2](/practicas/Blink-LED-PIC18F44550-PIC18F45K50-X-TRAINER-DIP-R3-MICROSIDE.webp)
-  </TabItem>
-  <TabItem value="R2">
-    ![LITE M R2](/practicas/Blink-LED-PIC18F44550-PIC18F45K50-X-TRAINER-DIP-R2-MICROSIDE.webp)
-   </TabItem>
-</Tabs>
+    <ImageZoom 
+    src="/practicas/lcd-pic18f4550-pic18f45k50-x-trainer-dip-r3-microside.webp" 
+    alt="X-TRAINER DIP R3" 
+    thumbWidth={500} 
+  />
 </details>
- <details>
+<details>
   <summary>
-   X-TRAINER PRO
+   X-TRAINER PRO R4
   </summary>
-<Tabs className="unique-tabs">
-  <TabItem value="R4 | Versión actual">
-    ![LITE M R2](/practicas/Blink-LED-PIC18F44550-PIC18F45K50-X-TRAINER-PRO-R4-MICROSIDE.webp)
-  </TabItem>
-  <TabItem value="R3">
-    ![LITE M R2](/practicas/Blink-LED-PIC18F44550-PIC18F45K50-X-TRAINER-PRO-R3-MICROSIDE.webp)
-   </TabItem>
-  <TabItem value="R4">
-    ![LITE M R2](/practicas/Blink-LED-PIC18F44550-PIC18F45K50-X-TRAINER-PRO-R2-MICROSIDE.webp)
-   </TabItem>
-</Tabs>
+   <ImageZoom 
+    src="/practicas/lcd-pic18f4550-pic18f45k50-x-trainer-pro-r4-microside.webp" 
+    alt="X-TRAINER PRO R4" 
+    thumbWidth={500} 
+    />
 </details>
-
 
  ## **Código**
 
 <Tabs className="unique-tabs">
 <TabItem value="PIC18F4550">
 <GitHubCode
-url="https://gist.githubusercontent.com/microside-mx/0aa6046728157b265a5af64f30644dfb/raw/d34875a0e5dd382d0cb2341c1190a4a6adc6b798/1-Blink_LED-CCS.c"
+url="https://gist.githubusercontent.com/microside-mx/2aa64895068f94246d593dc2ce1d6078/raw/b77908e9b139f388ca4b989be2a7521192481fef/10-TecladoMatricial-ccs-4550.c"
 />
 </TabItem>
 
 <TabItem value="PIC18F45K50">
 
 <GitHubCode 
-url="https://gist.githubusercontent.com/microside-mx/a9d43bd831eb9bf83e4815f6e5be8447/raw/59291b5c868936c620717bc5acab2750bf643d2a/1-Blink_LED-CCS_18F45K50.c"
+url="https://gist.githubusercontent.com/microside-mx/ce08cbfc2ec19062fa8ab7289a3ad753/raw/1d6a4bb526fe7cea79dfcd92d266845506980163/11-LCD-CCS.c"
 />
 
  </TabItem>
@@ -134,6 +132,5 @@ url="https://gist.githubusercontent.com/microside-mx/a9d43bd831eb9bf83e4815f6e5b
 ## **Descargas**
 <div style={{ textAlign: "center" }}>
  <button class="button-Descargas" onClick={() => window.open("https://raw.githubusercontent.com/MICROSIDE-TECHNOLOGY/microside_download_archive/main/Tools/X-TRAINER%20Suite/X-TRAINER%20Suite%20Setup.zip", "_blank")}>**Software X-TRAINER Suite v1.0**</button>
-  <button  class="button-Descargas" onClick={() => window.open("https://github.com/MICROSIDE-TECHNOLOGY/1-Blink-LED-CCS-PIC18F4550-45K50/archive/refs/heads/main.zip", "_blank")}>**Proyecto**</button>
+  <button  class="button-Descargas" onClick={() => window.open("https://github.com/MICROSIDE-TECHNOLOGY/11-LCD-CCS-PIC18F4550-45K50/archive/refs/heads/main.zip", "_blank")}>**Proyecto**</button>
 </div>
-

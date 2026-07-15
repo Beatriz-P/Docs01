@@ -1,0 +1,168 @@
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import ImageZoom from '@site/src/components/ImageZoom';
+import GitHubCode from '@site/src/components/GitHubCode';
+
+# 21 - Bluetooth HM-10
+
+> **PIC C Compiler CCS**
+[**PIC18F4550 / PIC18F45K50**](https://docs.microside.com/practicas/pic-c-compiler-ccs/pic18f4550-or-pic18f45k50)
+
+<div align="center">
+  ![bluetooth hm-10](/practicas/bluetooth-hm-10-microside.webp)
+ </div>
+
+## **Introducción**
+
+<p align="justify">En esta práctica se implementa el control del encendido y apagado de un LED por medio de bluetooth 4.0 LE (Low Energy). El control del LED se realiza a través de un módulo bluetooth HM-10 para recibir y enviar datos a un smartphone mediante una aplicación llamada “[**Serial Bluetooth Terminal**](https://play.google.com/store/apps/details?id=de.kai_morich.serial_bluetooth_terminal)” para Android.</p>
+
+## **Descripción**
+
+
+<p align="justify">En esta práctica se realiza la conexión con el módulo Bluetooth HM-10 para enviar y recibir datos hacia un smartphone por medio de una aplicación llamada “[**Serial Bluetooth Terminal**](https://play.google.com/store/apps/details?id=de.kai_morich.serial_bluetooth_terminal)” para Android, la cual envía indicaciones para el encendido y apagado de un LED, también pregunta el estado de un push button usando la tarjeta **X-TRAINER** con el **PIC18F4550/PIC18F45K50**. Para encender el LED se envía el número 1, si se desea apagar se envía el número 0. Para recibir el estado del push button “BOOT”, se envía el signo “?”, si está presionado recibe el número 1, en caso contrario se recibe el número 0.</p>
+
+**Materiales:**
+
+1 x Tarjeta **X-TRAINER**. [**Manuales**] | [**Comprar**](https://www.microside.com/shop/category/entrenadores-pic-1)
+
+1 x Módulo Bluetooth HM-10.
+
+1 x Protoboard de 830 puntos.
+
+1 x Juego de cables Dupont.
+
+1 x Cable micro USB.
+
+**Software:**
+
+Windows 8.1 o posterior.
+
+PIC C Compiler v5.069 o posterior. [**Descarga**](http://www.ccsinfo.com/ccsfreedemo.php)
+
+X-TRAINER Suite v1.0 [**Descarga**](https://raw.githubusercontent.com/MICROSIDE-TECHNOLOGY/microside_download_archive/main/Tools/X-TRAINER%20Suite/X-TRAINER%20Suite%20Setup.zip)
+
+## **Procedimiento**
+
+**1.** En el apartado de “[**Diagrama Esquemático**](#diagrama-esquemático)” selecciona el modelo de tu tarjeta, realiza las conexiones que se muestran en la imagen y conéctala a la computadora.
+<div style={{ background: '#d2d2d225', borderRadius: '5px', padding: '5px 1px 0px 3px', align: "center"}}>
+> :warning: Las conexiones mostradas en los diagramas esquemáticos son las mismas ya sea que la tarjeta **X-TRAINER** posea el **PIC18F4550** o el **PIC18F45K50**.
+</div>
+
+**2.** Ejecuta **PIC C Compiler**, crea un nuevo proyecto con el código fuente que se encuentra en el apartado [**Código**](#codigo) y compila el programa.
+<div style={{ background: '#3ad75429', borderRadius: '5px', padding: '5px 1px 0px 3px', align: "center"}}>
+  > :white_check_mark: Si tienes dudas de cómo realizar los pasos anteriores puedes encontrar un manual de **PIC C Compiler** a través del siguiente [**link**](https://docs.microside.com/practicas/ides/pic-c-compiler-ccs).
+</div>
+
+**3.** Abre el **Software X-TRAINER Suite v1.0** en el apartado **PIC18F4550/45K50**, selecciona el archivo .hex generado al compilar el proyecto y programa la tarjeta.
+
+<div style={{ background: '#3ad75429', borderRadius: '5px', padding: '5px 1px 0px 3px', align: "center"}}>
+> :white_check_mark: Si tienes dudas de cómo realizar los pasos anteriores puedes encontrar un manual del **Software X-TRAINER Suite v1.0**. a través del siguiente [**link**](https://docs.microside.com/tarjetas-de-desarrollo/software-x-trainer-suite).
+</div>
+
+**4.** Al terminar de programar, la tarjeta **X-TRAINER** se reiniciará automáticamente y se ejecutará el programa de esta práctica.
+
+A continuación se muestran las instrucciones para la comunicación entre el módulo Bluetooth y el Smartphone.
+
+### Instrucciones para comunicación Bluetooth
+
+**PASO 1**
+
+Empareja el dispositivo Bluetooth HM-10 a través de las configuraciones de tu Smartphone.
+
+> :warning:Nota: si no se ha programado el dispositivo HM-10 el nombre y contraseña deberán ser los siguientes:
+<p>Nombre: BT05</p>
+<p>Contraseña: 000000</p>
+
+ <ImageZoom 
+    src="/practicas/instrucciones-para-comunicacion-bluetooth-hm-10-microside.webp"
+    alt="Instrucciones para comunicación bluetooth HM-10" 
+    thumbWidth={750} 
+  />
+
+ **PASO 2**
+
+Selecciona el tipo de Bluetooth desde el apartado de “Devices” teniendo dos opciones:
+
+BLUETOOTH CLASSIC: Bluetooth 2.0 (HC-05)
+
+BLUETOOTH LE: Bluetooth 4.0 (HM-10)
+
+En este caso seleccionamos LE y BT05 (HM-10).
+
+> :warning: Nota: Una vez conectado los dispositivos, podrás enviar y recibir datos a través de la aplicación para el control de encendido y apagado del LED, así como el estado del push button.
+
+ <ImageZoom 
+    src="/practicas/instrucciones-para-comunicacion-bluetooth-hm-10-bt05-microside.webp" 
+    alt="Instrucciones para comunicación bluetooth HC-05" 
+    thumbWidth={750} 
+  />
+
+## **Diagrama de conexión**
+
+Selecciona el modelo de tu tarjeta **X-TRAINER.**
+
+ <details>
+  <summary>
+    X-TRAINER LITE M R3
+  </summary>
+  <ImageZoom 
+    src="/practicas/bluetooth-hm-10-pic18f4550-pic18f45k50-x-trainer-lite-m-r3-microside.webp" 
+    alt="X-TRAINER LITE M R3" 
+    thumbWidth={500} 
+  />
+</details>
+ <details>
+  <summary>
+    X-TRAINER LITE F R1
+  </summary>
+  <ImageZoom 
+    src="/practicas/bluetooth-hm-10-pic18f4550-pic18f45k50-x-trainer-lite-f-r1-microside.webp" 
+    alt="X-TRAINER LITE F R1" 
+    thumbWidth={500} 
+  />
+</details>
+<details>
+  <summary>
+   X-TRAINER DIP R3
+  </summary>
+    <ImageZoom 
+    src="/practicas/bluetooth-hm-10-pic18f4550-pic18f45k50-x-trainer-dip-r3-microside.webp" 
+    alt="X-TRAINER DIP R3" 
+    thumbWidth={500} 
+  />
+</details>
+<details>
+  <summary>
+   X-TRAINER PRO R4
+  </summary>
+   <ImageZoom 
+    src="/practicas/bluetooth-hm-10-pic18f4550-pic18f45k50-x-trainer-pro-r4-microside.webp" 
+    alt="X-TRAINER PRO R4" 
+    thumbWidth={500} 
+    />
+</details>
+
+ ## **Código**
+
+<Tabs className="unique-tabs">
+<TabItem value="PIC18F4550">
+
+<GitHubCode 
+url="https://gist.githubusercontent.com/microside-mx/457c749f69f34e1bd53ba13c3b05de01/raw/f2adea602f208df6631c3cb0d8c175550ffcf7f8/21-BluetoothHM10-CCS-4550.c"
+/>
+
+ </TabItem>
+ <TabItem value="PIC18F45K50">
+
+<GitHubCode 
+url="https://gist.githubusercontent.com/microside-mx/49dd54b07ee9b4f99eabc7b7f9688bed/raw/92c7985613d16bb7d19b90c6289f085de42addec/21-BluetoothHM10-CCS.c"
+/>
+
+ </TabItem>
+ </Tabs>
+
+## **Descargas**
+<div style={{ textAlign: "center" }}>
+ <button class="button-Descargas" onClick={() => window.open("https://raw.githubusercontent.com/MICROSIDE-TECHNOLOGY/microside_download_archive/main/Tools/X-TRAINER%20Suite/X-TRAINER%20Suite%20Setup.zip", "_blank")}>**Software X-TRAINER Suite v1.0**</button>
+  <button  class="button-Descargas" onClick={() => window.open("https://github.com/MICROSIDE-TECHNOLOGY/21-Bluetooth-HM10-CCS-PIC18F4550-45K50/archive/refs/heads/main.zip", "_blank")}>**Proyecto**</button>
+</div>
