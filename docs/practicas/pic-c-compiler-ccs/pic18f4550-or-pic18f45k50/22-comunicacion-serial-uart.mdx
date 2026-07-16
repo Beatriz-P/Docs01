@@ -1,0 +1,134 @@
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import ImageZoom from '@site/src/components/ImageZoom';
+import GitHubCode from '@site/src/components/GitHubCode';
+
+# 22 - Comunicación Serial UART
+
+> **PIC C Compiler CCS**
+[**PIC18F4550 / PIC18F45K50**](https://docs.microside.com/practicas/pic-c-compiler-ccs/pic18f4550-or-pic18f45k50)
+
+<div align="center">
+  ![comunicacion uart](/practicas/comunicacion-uart-microside.webp)
+ </div>
+
+## **Introducción**
+
+<p align="justify">En esta práctica se implementa una comunicación serial UART (Universal Asynchronous Receiver-Transmitter) enviando comandos a través de una terminal serial (en este ejemplo se utiliza el software Hercules) para el control de encendido o apagado de un LED y revisar el estado de un push button.</p>
+
+## **Descripción**
+
+
+<p align="justify">En esta práctica se implementa una comunicación serial UART a 9600 baudios, usando la tarjeta **X-TRAINER** con el **PIC18F4550/PIC18F45K50**. Desde una terminal serial (en este ejemplo se utiliza el software Hercules), se envían y reciben datos por medio de un módulo convertidor USB a Serial UART. Para encender el LED incluido en la Tarjeta **X-TRAINER** se envía el número 1, si se desea apagar se envía el número 0. Para recibir el estado del botón BOOT, se envía el signo “?”, si el botón está presionado recibe el número 1, en caso contrario se recibe el número 0.</p>
+
+**Materiales:**
+
+1 x Tarjeta **X-TRAINER**. [**Manuales**] | [**Comprar**](https://www.microside.com/shop/category/entrenadores-pic-1)
+
+1 x Módulo Convertidor USB a Serial UART
+
+1 x Protoboard de 830 puntos.
+
+1 x Juego de cables Dupont.
+
+1 x Cable micro USB.
+
+**Software:**
+
+Windows 8.1 o posterior.
+
+PIC C Compiler v5.069 o posterior. [**Descarga**](http://www.ccsinfo.com/ccsfreedemo.php)
+
+X-TRAINER Suite v1.0 [**Descarga**](https://raw.githubusercontent.com/MICROSIDE-TECHNOLOGY/microside_download_archive/main/Tools/X-TRAINER%20Suite/X-TRAINER%20Suite%20Setup.zip)
+
+## **Procedimiento**
+
+**1.** En el apartado de “[**Diagrama Esquemático**](#diagrama-esquemático)” selecciona el modelo de tu tarjeta, realiza las conexiones que se muestran en la imagen y conéctala a la computadora.
+<div style={{ background: '#d2d2d225', borderRadius: '5px', padding: '5px 1px 0px 3px', align: "center"}}>
+> :warning: Las conexiones mostradas en los diagramas esquemáticos son las mismas ya sea que la tarjeta **X-TRAINER** posea el **PIC18F4550** o el **PIC18F45K50**.
+</div>
+
+**2.** Ejecuta **PIC C Compiler**, crea un nuevo proyecto con el código fuente que se encuentra en el apartado [**Código**](#codigo) y compila el programa.
+<div style={{ background: '#3ad75429', borderRadius: '5px', padding: '5px 1px 0px 3px', align: "center"}}>
+  > :white_check_mark: Si tienes dudas de cómo realizar los pasos anteriores puedes encontrar un manual de **PIC C Compiler** a través del siguiente [**link**](https://docs.microside.com/practicas/ides/pic-c-compiler-ccs).
+</div>
+
+**3.** Abre el **Software X-TRAINER Suite v1.0** en el apartado **PIC18F4550/45K50**, selecciona el archivo .hex generado al compilar el proyecto y programa la tarjeta.
+
+<div style={{ background: '#3ad75429', borderRadius: '5px', padding: '5px 1px 0px 3px', align: "center"}}>
+> :white_check_mark: Si tienes dudas de cómo realizar los pasos anteriores puedes encontrar un manual del **Software X-TRAINER Suite v1.0**. a través del siguiente [**link**](https://docs.microside.com/tarjetas-de-desarrollo/software-x-trainer-suite).
+</div>
+
+**4.** Al terminar de programar, la tarjeta **X-TRAINER** se reiniciará automáticamente y se ejecutará el programa de esta práctica.
+
+**5.** En el Software Hercules, abre el apartado “Serial” para lograr la comunicación con el módulo convertidor USB a Serial UART y envía los caracteres de esta práctica. En el siguiente [**link**](https://files.gitbook.com/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FbyV2zAlQAiqg46a3Lr8z%2Fuploads%2FSVnQgfr10nHlgs1Zog3B%2FHercules-enviando-un-0%20MICROSIDE.png?alt=media\&token=b28cc3a6-4b5f-412b-9c6f-b0e043d8e153) encontrarás una imagen de referencia del envío de comandos a través del software Hercules.
+
+## **Diagrama de conexión**
+
+Selecciona el modelo de tu tarjeta **X-TRAINER.**
+
+ <details>
+  <summary>
+    X-TRAINER LITE M R3
+  </summary>
+  <ImageZoom 
+    src="/practicas/comunicacion-uart-pic18f4550-pic18f45k50-x-trainer-lite-m-r3-microside.webp" 
+    alt="X-TRAINER LITE M R3" 
+    thumbWidth={500} 
+  />
+</details>
+ <details>
+  <summary>
+    X-TRAINER LITE F R1
+  </summary>
+  <ImageZoom 
+    src="/practicas/comunicacion-uart-pic18f4550-pic18f45k50-x-trainer-lite-f-r1-microside.webp" 
+    alt="X-TRAINER LITE F R1" 
+    thumbWidth={500} 
+  />
+</details>
+<details>
+  <summary>
+   X-TRAINER DIP R3
+  </summary>
+    <ImageZoom 
+    src="/practicas/comunicacion-uart-pic18f4550-pic18f45k50-x-trainer-dip-r3-microside.webp" 
+    alt="X-TRAINER DIP R3" 
+    thumbWidth={500} 
+  />
+</details>
+<details>
+  <summary>
+   X-TRAINER PRO R4
+  </summary>
+   <ImageZoom 
+    src="/practicas/comunicacion-uart-pic18f4550-pic18f45k50-x-trainer-pro-r4-microside.webp" 
+    alt="X-TRAINER PRO R4" 
+    thumbWidth={500} 
+    />
+</details>
+
+ ## **Código**
+
+<Tabs className="unique-tabs">
+<TabItem value="PIC18F4550">
+
+<GitHubCode 
+url="https://gist.githubusercontent.com/microside-mx/8ee1b5fa8ac778b08d3ecb2ed69666f1/raw/957412fe1fd6539bdba5f37b287e1ac122af27b9/22-COMUNICACIONUART-CCS-4550.c"
+/>
+
+ </TabItem>
+ <TabItem value="PIC18F45K50">
+
+<GitHubCode 
+url="https://gist.githubusercontent.com/microside-mx/f5b0a02b20ead22fd92e3fa4d1bb78d2/raw/f949b189a80342b227bd7a789c25ffc75e2d2a9f/22-Comunnicaci%C3%B3nUART-CCS.c"
+/>
+
+ </TabItem>
+ </Tabs>
+
+## **Descargas**
+<div style={{ textAlign: "center" }}>
+ <button class="button-Descargas" onClick={() => window.open("https://raw.githubusercontent.com/MICROSIDE-TECHNOLOGY/microside_download_archive/main/Tools/X-TRAINER%20Suite/X-TRAINER%20Suite%20Setup.zip", "_blank")}>**Software X-TRAINER Suite v1.0**</button>
+  <button  class="button-Descargas" onClick={() => window.open("https://github.com/MICROSIDE-TECHNOLOGY/22-UART-CCS-PIC18F4550-45K50/archive/refs/heads/main.zip", "_blank")}>**Proyecto**</button>
+</div>
